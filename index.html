@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Fungsi String Python - Animasi Interaktif Lengkap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', 'Monaco', monospace;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(20, 20, 35, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #61dafb;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #a0a0b0;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        /* Input String */
+        .string-input-area {
+            background: #1a1a2a;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .input-field {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .input-field label {
+            font-size: 12px;
+            color: #aaa;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .input-field input, .input-field select {
+            background: #0a0a12;
+            border: 1px solid #3a3a5a;
+            color: #ffd966;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        .input-field input:focus, .input-field select:focus {
+            outline: none;
+            border-color: #61dafb;
+        }
+
+        button {
+            background: #61dafb;
+            color: #1a1a2a;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            font-family: monospace;
+        }
+
+        button:hover {
+            background: #4fa8c7;
+            transform: scale(1.02);
+        }
+
+        /* Kategori */
+        .category {
+            background: #1a1a2a;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .category-title {
+            color: #61dafb;
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #3a3a5a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .function-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .func-btn {
+            background: #2a2a3a;
+            color: #ffd966;
+            font-size: 12px;
+            padding: 8px 14px;
+            font-family: monospace;
+            font-weight: bold;
+            border: 1px solid #3a3a5a;
+        }
+
+        .func-btn:hover {
+            background: #3a3a5a;
+            transform: scale(1.02);
+        }
+
+        .func-btn.active {
+            background: #2a5a3a;
+            color: #98fb98;
+            border-color: #98fb98;
+        }
+
+        /* Parameter tambahan */
+        .params-area {
+            background: #0a0a12;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .params-area.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .param-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+
+        .param-field {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .param-field label {
+            font-size: 11px;
+            color: #aaa;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .param-field input {
+            background: #1a1a2a;
+            border: 1px solid #3a3a5a;
+            color: #ffd966;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        /* Kode Python */
+        .code-area {
+            background: #0a0a12;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #61dafb;
+        }
+
+        .code-label {
+            color: #888;
+            font-size: 11px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .code-content {
+            background: #000000;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 13px;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: auto;
+        }
+
+        .code-content .keyword { color: #ff79c6; }
+        .code-content .string { color: #50fa7b; }
+        .code-content .function { color: #8be9fd; }
+        .code-content .number { color: #bd93f9; }
+
+        /* Hasil */
+        .result-area {
+            background: #0a0a12;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-label {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .result-box {
+            background: #000000;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .result-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #98fb98;
+            font-family: monospace;
+            word-break: break-all;
+        }
+
+        .result-desc {
+            font-size: 11px;
+            color: #aaa;
+            margin-top: 10px;
+        }
+
+        /* Info */
+        .info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #1a1a2a;
+            border-radius: 10px;
+            font-size: 11px;
+            color: #aaa;
+            text-align: center;
+        }
+
+        .info code {
+            background: #0a0a12;
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: #ffd966;
+            font-size: 11px;
+        }
+
+        .string-preview {
+            background: #0a0a12;
+            border-radius: 10px;
+            padding: 10px 15px;
+            margin-top: 12px;
+            text-align: center;
+            font-size: 18px;
+            color: #ffd966;
+            font-family: monospace;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            .result-value { font-size: 20px; }
+            .func-btn { font-size: 10px; padding: 6px 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐍 Fungsi-Fungsi String di Python</h1>
+        <div class="subtitle">Lengkap: Konversi Karakter | Pengaturan Letak | Hitung & Ganti | Pengecekan | Join</div>
+
+        <!-- Input String -->
+        <div class="string-input-area">
+            <div class="input-group">
+                <div class="input-field">
+                    <label>✏️ Masukkan string (bisa diubah)</label>
+                    <input type="text" id="stringInput" value="Hello World 123">
+                </div>
+                <div class="input-field" id="extraParamField" style="display:none;">
+                    <label id="extraParamLabel">Parameter</label>
+                    <input type="text" id="extraParamInput" placeholder="">
+                </div>
+                <button id="updateBtn">🔄 Update</button>
+            </div>
+            <div class="string-preview" id="stringPreview">"Hello World 123"</div>
+        </div>
+
+        <!-- Kategori 1: Konversi Karakter -->
+        <div class="category">
+            <div class="category-title">📝 1. Konversi Karakter</div>
+            <div class="function-buttons" id="cat1Buttons">
+                <button class="func-btn" data-func="title" data-cat="1">.title()</button>
+                <button class="func-btn" data-func="upper" data-cat="1">.upper()</button>
+                <button class="func-btn" data-func="lower" data-cat="1">.lower()</button>
+                <button class="func-btn" data-func="capitalize" data-cat="1">.capitalize()</button>
+                <button class="func-btn" data-func="swapcase" data-cat="1">.swapcase()</button>
+            </div>
+        </div>
+
+        <!-- Kategori 2: Pengaturan Letak Kalimat -->
+        <div class="category">
+            <div class="category-title">📐 2. Pengaturan Letak Kalimat</div>
+            <div class="function-buttons" id="cat2Buttons">
+                <button class="func-btn" data-func="center" data-cat="2">.center()</button>
+                <button class="func-btn" data-func="ljust" data-cat="2">.ljust()</button>
+                <button class="func-btn" data-func="rjust" data-cat="2">.rjust()</button>
+                <button class="func-btn" data-func="zfill" data-cat="2">.zfill()</button>
+            </div>
+        </div>
+
+        <!-- Kategori 3: Hitung & Ganti Substring -->
+        <div class="category">
+            <div class="category-title">🔢 3. Hitung & Ganti Substring</div>
+            <div class="function-buttons" id="cat3Buttons">
+                <button class="func-btn" data-func="count" data-cat="3">.count()</button>
+                <button class="func-btn" data-func="replace" data-cat="3">.replace()</button>
+            </div>
+        </div>
+
+        <!-- Kategori 4: Pengecekan String -->
+        <div class="category">
+            <div class="category-title">✅ 4. Pengecekan String</div>
+            <div class="function-buttons" id="cat4Buttons">
+                <button class="func-btn" data-func="startswith" data-cat="4">.startswith()</button>
+                <button class="func-btn" data-func="endswith" data-cat="4">.endswith()</button>
+                <button class="func-btn" data-func="isalnum" data-cat="4">.isalnum()</button>
+                <button class="func-btn" data-func="isalpha" data-cat="4">.isalpha()</button>
+                <button class="func-btn" data-func="isdigit" data-cat="4">.isdigit()</button>
+                <button class="func-btn" data-func="islower" data-cat="4">.islower()</button>
+                <button class="func-btn" data-func="isupper" data-cat="4">.isupper()</button>
+                <button class="func-btn" data-func="isspace" data-cat="4">.isspace()</button>
+                <button class="func-btn" data-func="isdecimal" data-cat="4">.isdecimal()</button>
+                <button class="func-btn" data-func="isnumeric" data-cat="4">.isnumeric()</button>
+                <button class="func-btn" data-func="isprintable" data-cat="4">.isprintable()</button>
+                <button class="func-btn" data-func="isidentifier" data-cat="4">.isidentifier()</button>
+            </div>
+        </div>
+
+        <!-- Kategori 5: Pembatas String (Join) -->
+        <div class="category">
+            <div class="category-title">🔗 5. Pembatas String (Join)</div>
+            <div class="function-buttons" id="cat5Buttons">
+                <button class="func-btn" data-func="join" data-cat="5">.join()</button>
+            </div>
+        </div>
+
+        <!-- Parameter tambahan -->
+        <div class="params-area" id="paramsArea">
+            <div class="param-group" id="paramGroup"></div>
+        </div>
+
+        <!-- Kode Python -->
+        <div class="code-area">
+            <div class="code-label"><span class="python-icon">🐍</span> Kode Python:</div>
+            <div class="code-content" id="codeContent"></div>
+        </div>
+
+        <!-- Hasil -->
+        <div class="result-area" id="resultArea">
+            <div class="result-label">✨ Hasil Eksekusi:</div>
+            <div class="result-box">
+                <div class="result-value" id="resultValue"></div>
+                <div class="result-desc" id="resultDesc"></div>
+            </div>
+        </div>
+
+        <div class="info">
+            💡 <strong>Info:</strong> String di Python bersifat <strong>immutable</strong> (tidak bisa diubah). 
+            Fungsi-fungsi di atas mengembalikan string <strong>baru</strong> tanpa mengubah string asli.<br>
+            📖 <strong>Keterangan:</strong> 
+            <code>.title()</code> = setiap kata diawali huruf besar | 
+            <code>.center(w,c)</code> = rata tengah | 
+            <code>.count(x)</code> = hitung kemunculan x | 
+            <code>.replace(a,b)</code> = ganti a dengan b | 
+            <code>.join(iterable)</code> = gabungkan list dengan separator
+        </div>
+    </div>
+
+    <script>
+        let currentString = "Hello World 123";
+        let currentFunc = "upper";
+        let currentParams = {};
+
+        // Database fungsi lengkap
+        const functionsDB = {
+            // Kategori 1: Konversi Karakter
+            upper: { execute: (s) => s.toUpperCase(), desc: "Mengubah semua huruf menjadi KAPITAL", params: [] },
+            lower: { execute: (s) => s.toLowerCase(), desc: "Mengubah semua huruf menjadi kecil", params: [] },
+            capitalize: { execute: (s) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase(), desc: "Huruf pertama KAPITAL, sisanya kecil", params: [] },
+            title: { execute: (s) => s.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' '), desc: "Setiap kata diawali huruf KAPITAL", params: [] },
+            swapcase: { execute: (s) => s.split('').map(c => c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()).join(''), desc: "Menukar huruf besar ↔ kecil", params: [] },
+            
+            // Kategori 2: Pengaturan Letak
+            center: { execute: (s, w, f) => s.padStart(Math.max(0, (w - s.length)/2 + s.length), f || ' ').padEnd(w, f || ' '), desc: "Membuat string rata tengah", params: [{name:"width", label:"Lebar (width)", default:20}, {name:"fillchar", label:"Karakter pengisi", default:" "}] },
+            ljust: { execute: (s, w, f) => s.padEnd(w, f || ' '), desc: "Rata kiri dengan lebar tertentu", params: [{name:"width", label:"Lebar (width)", default:20}, {name:"fillchar", label:"Karakter pengisi", default:" "}] },
+            rjust: { execute: (s, w, f) => s.padStart(w, f || ' '), desc: "Rata kanan dengan lebar tertentu", params: [{name:"width", label:"Lebar (width)", default:20}, {name:"fillchar", label:"Karakter pengisi", default:" "}] },
+            zfill: { execute: (s, w) => s.padStart(w, '0'), desc: "Menambahkan angka 0 di kiri sampai lebar tertentu", params: [{name:"width", label:"Lebar (width)", default:15}] },
+            
+            // Kategori 3: Hitung & Ganti
+            count: { execute: (s, sub) => (s.match(new RegExp(sub, 'g')) || []).length, desc: "Menghitung jumlah kemunculan substring", params: [{name:"substring", label:"Substring yang dicari", default:"l"}] },
+            replace: { execute: (s, old, newStr) => s.split(old).join(newStr), desc: "Mengganti substring lama dengan baru", params: [{name:"old", label:"Karakter/kata lama", default:" "}, {name:"new", label:"Karakter/kata baru", default:"_"}] },
+            
+            // Kategori 4: Pengecekan String
+            startswith: { execute: (s, prefix) => s.startsWith(prefix), desc: "Apakah string dimulai dengan ...?", params: [{name:"prefix", label:"Prefix yang dicek", default:"He"}] },
+            endswith: { execute: (s, suffix) => s.endsWith(suffix), desc: "Apakah string diakhiri dengan ...?", params: [{name:"suffix", label:"Suffix yang dicek", default:"123"}] },
+            isalnum: { execute: (s) => /^[a-zA-Z0-9]+$/.test(s), desc: "Apakah hanya huruf dan angka? (tanpa spasi)", params: [] },
+            isalpha: { execute: (s) => /^[a-zA-Z]+$/.test(s), desc: "Apakah hanya huruf? (tanpa spasi/angka)", params: [] },
+            isdigit: { execute: (s) => /^\d+$/.test(s), desc: "Apakah semua karakter adalah angka?", params: [] },
+            islower: { execute: (s) => /^[a-z\s]+$/.test(s) && s.toLowerCase() === s, desc: "Apakah semua huruf kecil?", params: [] },
+            isupper: { execute: (s) => /^[A-Z\s]+$/.test(s) && s.toUpperCase() === s, desc: "Apakah semua huruf KAPITAL?", params: [] },
+            isspace: { execute: (s) => /^\s+$/.test(s), desc: "Apakah hanya berisi spasi/tab/enter?", params: [] },
+            isdecimal: { execute: (s) => /^\d+$/.test(s), desc: "Apakah semua karakter adalah angka desimal?", params: [] },
+            isnumeric: { execute: (s) => /^[\d\u0660-\u0669]+$/.test(s), desc: "Apakah semua karakter adalah numerik (termasuk angka Arab)?", params: [] },
+            isprintable: { execute: (s) => !/[\x00-\x1F\x7F]/.test(s), desc: "Apakah semua karakter dapat dicetak? (bukan kontrol karakter)", params: [] },
+            isidentifier: { execute: (s) => /^[a-zA-Z_][a-zA-Z0-9_]*$/.test(s), desc: "Apakah string adalah identifier Python yang valid?", params: [] },
+            
+            // Kategori 5: Join
+            join: { execute: (separator, arr) => arr.join(separator), desc: "Menggabungkan list/array dengan separator", params: [{name:"separator", label:"Pemisah (separator)", default:", "}], isJoin: true }
+        };
+
+        // Update preview string
+        function updateStringPreview() {
+            document.getElementById('stringPreview').textContent = `"${currentString}"`;
+        }
+
+        // Render parameter berdasarkan fungsi
+        function renderParams() {
+            const funcData = functionsDB[currentFunc];
+            const paramsArea = document.getElementById('paramsArea');
+            const paramGroup = document.getElementById('paramGroup');
+            
+            if (funcData.params && funcData.params.length > 0) {
+                paramsArea.classList.add('show');
+                paramGroup.innerHTML = '';
+                funcData.params.forEach(param => {
+                    const div = document.createElement('div');
+                    div.className = 'param-field';
+                    div.innerHTML = `
+                        <label>${param.label}</label>
+                        <input type="text" id="param_${param.name}" value="${param.default}" placeholder="${param.label}">
+                    `;
+                    paramGroup.appendChild(div);
+                });
+                // Tambah tombol apply
+                const btnDiv = document.createElement('div');
+                btnDiv.className = 'param-field';
+                btnDiv.innerHTML = '<button id="applyParamsBtn" style="margin-top:20px;">▶️ Terapkan</button>';
+                paramGroup.appendChild(btnDiv);
+                document.getElementById('applyParamsBtn')?.addEventListener('click', () => updateResult());
+            } else {
+                paramsArea.classList.remove('show');
+            }
+        }
+
+        // Dapatkan nilai parameter
+        function getParams() {
+            const funcData = functionsDB[currentFunc];
+            const params = {};
+            if (funcData.params) {
+                funcData.params.forEach(param => {
+                    const input = document.getElementById(`param_${param.name}`);
+                    if (input) {
+                        let val = input.value;
+                        if (param.name === 'width') val = parseInt(val) || 0;
+                        params[param.name] = val;
+                    }
+                });
+            }
+            return params;
+        }
+
+        // Update kode Python
+        function updateCodeDisplay() {
+            const funcData = functionsDB[currentFunc];
+            const params = getParams();
+            let code = `text = "${currentString}"\n`;
+            
+            if (currentFunc === 'join') {
+                const separator = params.separator || ', ';
+                code += `list_data = ["${currentString.split('').join('", "')}"]\n`;
+                code += `separator = "${separator}"\n`;
+                code += `print(separator.join(list_data))`;
+            } else if (funcData.params && funcData.params.length > 0) {
+                const paramList = funcData.params.map(p => {
+                    let val = params[p.name];
+                    if (typeof val === 'string' && (p.name === 'fillchar' || p.name === 'old' || p.name === 'new' || p.name === 'prefix' || p.name === 'suffix' || p.name === 'substring')) {
+                        val = `"${val}"`;
+                    }
+                    return val;
+                }).join(', ');
+                code += `print(text.${currentFunc}(${paramList}))`;
+            } else {
+                code += `print(text.${currentFunc}())`;
+            }
+            
+            // Syntax highlighting sederhana
+            let highlighted = code
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/("[^"]*")/g, '<span class="string">$1</span>')
+                .replace(/(text|list_data|separator)/g, '<span class="keyword">$1</span>')
+                .replace(/(print)/g, '<span class="keyword">$1</span>')
+                .replace(/\.(title|upper|lower|capitalize|swapcase|center|ljust|rjust|zfill|count|replace|startswith|endswith|isalnum|isalpha|isdigit|islower|isupper|isspace|isdecimal|isnumeric|isprintable|isidentifier|join)/g, '<span class="function">.$1</span>');
+            
+            document.getElementById('codeContent').innerHTML = highlighted;
+        }
+
+        // Update hasil
+        function updateResult() {
+            const funcData = functionsDB[currentFunc];
+            const params = getParams();
+            let result;
+            
+            try {
+                if (currentFunc === 'join') {
+                    const separator = params.separator || ', ';
+                    const charArray = currentString.split('');
+                    result = charArray.join(separator);
+                } else {
+                    const paramValues = funcData.params ? funcData.params.map(p => params[p.name]) : [];
+                    result = funcData.execute(currentString, ...paramValues);
+                }
+                
+                // Format hasil untuk boolean
+                if (typeof result === 'boolean') {
+                    result = result ? "True" : "False";
+                }
+                
+                // Tampilkan dengan quotes untuk string
+                const displayValue = typeof result === 'string' ? `"${result}"` : result;
+                document.getElementById('resultValue').textContent = displayValue;
+                document.getElementById('resultDesc').textContent = funcData.desc;
+                
+                // Animasi
+                const resultArea = document.getElementById('resultArea');
+                resultArea.style.animation = 'none';
+                resultArea.offsetHeight;
+                resultArea.style.animation = 'fadeIn 0.4s ease';
+            } catch(e) {
+                document.getElementById('resultValue').textContent = "Error";
+                document.getElementById('resultDesc').textContent = "Parameter tidak valid";
+            }
+            
+            updateCodeDisplay();
+        }
+
+        // Update semua (string berubah)
+        function updateAll() {
+            const newString = document.getElementById('stringInput').value;
+            if (newString === "") {
+                alert("String tidak boleh kosong!");
+                return;
+            }
+            currentString = newString;
+            updateStringPreview();
+            updateResult();
+        }
+
+        // Ganti fungsi
+        function setFunction(funcName) {
+            currentFunc = funcName;
+            
+            // Update active class semua tombol
+            document.querySelectorAll('.func-btn').forEach(btn => {
+                if (btn.dataset.func === funcName) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            renderParams();
+            updateResult();
+        }
+
+        // Event listeners
+        document.getElementById('updateBtn').addEventListener('click', updateAll);
+        document.getElementById('stringInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') updateAll();
+        });
+        
+        // Pasang event untuk semua tombol fungsi
+        document.querySelectorAll('.func-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                setFunction(btn.dataset.func);
+            });
+        });
+        
+        // Inisialisasi
+        setFunction('upper');
+        updateStringPreview();
+    </script>
+</body>
+</html>
